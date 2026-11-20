@@ -3,66 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Empório Pascoto - Grupo VIP</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Lato', 'sans-serif'],
-            display: ['Playfair Display', 'serif'],
-          }
-        }
-      }
-    }
-  </script>
+  <title>Black da Pascoto no Grupo VIP</title>
+  <meta name="description" content="A Black da Pascoto abre primeiro no Grupo VIP do WhatsApp, domingo 22/11 à noite. Entrar é grátis." />
+  <meta name="theme-color" content="#121110" />
+  <link rel="preload" as="image" href="black/loja.jpg" />
   <style>
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeInScale {
-      from { opacity: 0; transform: scale(0.9); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-    @keyframes slideIn {
-      from { opacity: 0; transform: translateY(-50px) scale(0.8); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes slideOut {
-      from { opacity: 1; transform: translateY(0) scale(1); }
-      to { opacity: 0; transform: translateY(-50px) scale(0.8); }
-    }
-    .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
-    .animate-fade-in-scale { animation: fadeInScale 0.8s ease-out forwards; }
-    .animate-spin-slow { animation: spin 2s linear infinite; }
-    .animate-float { animation: float 2.5s ease-in-out infinite; }
-    .animate-slide-in { animation: slideIn 0.4s ease-out forwards; }
-    .animate-slide-out { animation: slideOut 0.4s ease-out forwards; }
-    .delay-100 { animation-delay: 0.1s; }
-    .delay-200 { animation-delay: 0.2s; }
-    .delay-300 { animation-delay: 0.3s; }
-    .delay-400 { animation-delay: 0.4s; }
-    .delay-450 { animation-delay: 0.45s; }
-    .delay-500 { animation-delay: 0.5s; }
-    .delay-550 { animation-delay: 0.55s; }
-    .delay-600 { animation-delay: 0.6s; }
-    .delay-700 { animation-delay: 0.7s; }
-    .opacity-0-start { opacity: 0; }
-    body { font-family: 'Lato', sans-serif; }
+    :root{--preto:#121110;--tinta:#1E1D1B;--ouro:#F2C14E;--verde:#006341;--creme:#FAF6EE;--cinza:#B9B4A8}
+    *{box-sizing:border-box;margin:0}
+    body{background:var(--preto);color:var(--creme);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.4;-webkit-font-smoothing:antialiased}
+    .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px 24px;overflow:hidden}
+    .hero>img.bg{position:absolute;inset:0;width:100%;height:60%;object-fit:cover;object-position:50% 55%;z-index:0}
+    .hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,17,16,.8) 0%,rgba(18,17,16,.05) 18%,rgba(18,17,16,.1) 34%,rgba(18,17,16,.97) 58%,var(--preto) 100%)}
+    .hero>*:not(.bg){position:relative;z-index:2}
+    .logo{height:44px;width:auto;display:block;align-self:flex-start}
+    .main{max-width:520px;margin:0 auto;width:100%}
+    .tag{display:inline-block;background:var(--ouro);color:var(--preto);font-weight:800;font-size:13px;letter-spacing:.06em;padding:6px 10px;border-radius:4px;margin-bottom:14px}
+    h1{font-size:clamp(32px,9.2vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+    h1 em{font-style:normal;color:var(--ouro)}
+    .sub{font-size:17px;color:var(--creme);margin-bottom:20px}
+    .cta{display:block;width:100%;min-height:60px;border:0;border-radius:10px;background:var(--ouro);color:var(--preto);font-family:inherit;font-weight:800;font-size:19px;line-height:1.1;letter-spacing:.02em;cursor:pointer;box-shadow:0 8px 24px rgba(242,193,78,.28);transition:transform .15s}
+    .cta:active{transform:scale(.98)}
+    .free{text-align:center;font-size:14px;color:var(--cinza);margin-top:10px}
+    .free b{color:var(--creme)}
+    section{padding:44px 20px;max-width:560px;margin:0 auto}
+    h2{font-size:26px;line-height:1.15;font-weight:800;margin-bottom:6px}
+    .lead{color:var(--cinza);margin-bottom:22px;font-size:16px}
+    ol{list-style:none;padding:0;display:grid;gap:12px}
+    li{display:flex;gap:14px;align-items:flex-start;background:var(--tinta);border:1px solid #2c2a27;border-radius:12px;padding:16px}
+    li .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--verde);color:#fff;font-weight:800;display:grid;place-items:center}
+    li b{display:block;font-size:18px;margin-bottom:2px}
+    li span{color:var(--cinza);font-size:15px}
+    .esq{margin:0 20px;max-width:520px;background:var(--verde);border-radius:12px;padding:18px}
+    .esq small{display:block;color:var(--ouro);font-weight:800;letter-spacing:.06em;font-size:12px;margin-bottom:6px}
+    .esq p{font-size:16px}
+    .fim{padding-top:28px}
+    footer{text-align:center;color:var(--cinza);font-size:13px;padding:8px 20px 36px}
+    @media (min-width:768px){.hero{padding:28px 48px 40px}.logo{height:56px}.main{margin:0 auto;max-width:600px}h1{font-size:54px}}
+    @media (min-width:768px){.esq{margin:0 auto}}
+    /* imagem de origem tem 1024 px: no desktop nunca passa do tamanho natural; bordas esmaecem no preto */
+    @media (min-width:1025px){.hero>img.bg{inset:0 auto auto 50%;transform:translateX(-50%);width:640px;max-width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
+    .sub b{color:var(--ouro)}
+    .busca{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:20px;background:rgba(0,0,0,.78)}
+    .busca.on{display:grid}
+    .caixa{width:100%;max-width:380px;background:var(--tinta);border:1px solid var(--ouro);border-radius:16px;padding:28px 22px;text-align:center}
+    .roda{width:54px;height:54px;margin:0 auto 16px;border-radius:50%;border:5px solid #3a3733;border-top-color:var(--ouro);animation:gira .8s linear infinite}
+    @keyframes gira{to{transform:rotate(360deg)}}
+    .procura{font-size:18px;font-weight:700}
+    .caixa .ok,.caixa>b,.caixa>span,.caixa>a{display:none}
+    .achou .roda,.achou .procura{display:none}
+    .achou .ok{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 14px;border-radius:50%;background:#35d07f;color:var(--preto);font-size:30px;font-weight:900}
+    .achou .caixa>b{display:block;font-size:24px;line-height:1.15;color:var(--ouro);margin-bottom:6px}
+    .achou .caixa>span{display:block;color:var(--creme);font-size:16px;margin-bottom:18px}
+    .achou .caixa>a{display:grid;place-items:center;text-decoration:none}
+    .vaga{text-align:center;font-size:15px;color:var(--creme);margin-top:12px}
+    .vaga b{color:var(--ouro)}
+    .vaga .num{font-variant-numeric:tabular-nums}
+    .vaga i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#35d07f;margin-right:7px;animation:pisca 1.4s infinite}
+    @keyframes pisca{50%{opacity:.25}}
+    @media (prefers-reduced-motion:reduce){.vaga i{animation:none}}
+    .faixa{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;background:var(--ouro);color:var(--preto);font-weight:900;font-size:15px;letter-spacing:.08em;padding:12px 16px}
+    .fixo{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(18,17,16,.94);border-top:1px solid #2c2a27;transform:translateY(110%);transition:transform .25s}
+    .fixo.on{transform:none}
+    .fixo .cta{min-height:52px;font-size:17px}
+    footer{padding-bottom:96px!important}
+    @media (min-width:768px){.fixo{display:none}footer{padding-bottom:36px!important}}
   </style>
-
   <!-- Meta Pixel Code -->
   <script>
     !function(f,b,e,v,n,t,s)
@@ -81,188 +86,61 @@
   /></noscript>
   <!-- End Meta Pixel Code -->
 </head>
-<body class="min-h-screen bg-white">
+<body>
 
-  <!-- Sticky Header -->
-  <div class="w-full bg-green-600 text-center py-3 sm:py-4 font-bold text-sm sm:text-base text-white sticky top-0 z-30 opacity-0-start animate-fade-in-up">
-    PARTICIPE DO GRUPO VIP DE FORMA GRATUITA
-  </div>
-
-  <!-- Hero Section -->
-  <div class="bg-gradient-to-b from-green-50 via-green-100 to-emerald-200 flex flex-col items-center justify-center px-4 sm:px-6 py-16 sm:py-20 md:py-24 min-h-screen">
-    <div class="w-full max-w-md opacity-0-start animate-fade-in-scale delay-200">
-      <!-- Logo -->
-      <div class="flex justify-center mb-8 sm:mb-10">
-        <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden border-4 border-green-600 shadow-2xl">
-          <img src="images/loja-logo.jpg" alt="Empório Pascoto - Produtos Naturais" class="w-full h-full object-cover" />
-        </div>
-      </div>
-
-      <!-- Title -->
-      <h1 class="text-center text-3xl sm:text-4xl md:text-5xl font-bold text-green-900 mb-3 sm:mb-4 opacity-0-start animate-fade-in-up delay-300">
-        Grupo VIP
-      </h1>
-
-      <!-- Description -->
-      <p class="text-center text-base sm:text-lg text-green-800 mb-3 sm:mb-4 leading-relaxed opacity-0-start animate-fade-in-up delay-400">
-        Receba as melhores promoções e ofertas relâmpago do Empório. Totalmente gratuito!
-      </p>
-
-      <p class="text-center text-sm sm:text-base text-green-700 mb-8 sm:mb-10 leading-relaxed opacity-0-start animate-fade-in-up delay-450">
-        🌿 Aqui é sobre produtos naturais! Empório Pascoto oferece as melhores ofertas em produtos naturais, suplementos, chás e muito mais para sua saúde e bem-estar.
-      </p>
-
-      <!-- CTA Button -->
-      <div class="mb-8 sm:mb-10 opacity-0-start animate-fade-in-scale delay-500">
-        <button onclick="handleCTA()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 sm:py-5 px-6 rounded-lg text-base sm:text-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95">
-          ENTRAR AGORA NO GRUPO!
-        </button>
-      </div>
-
-      <!-- Icons Row -->
-      <div class="flex justify-center gap-4 sm:gap-6 mb-8 sm:mb-10 opacity-0-start animate-fade-in-up delay-550">
-        <div class="flex flex-col items-center">
-          <div class="w-12 h-12 sm:w-14 sm:h-14 bg-green-600 rounded-full flex items-center justify-center mb-2">
-            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-          </div>
-        </div>
-        <div class="flex flex-col items-center">
-          <div class="w-12 h-12 sm:w-14 sm:h-14 bg-green-600 rounded-full flex items-center justify-center mb-2">
-            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-          </div>
-        </div>
-        <div class="flex flex-col items-center">
-          <div class="w-12 h-12 sm:w-14 sm:h-14 bg-green-600 rounded-full flex items-center justify-center mb-2">
-            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- Garantia -->
-      <div class="text-center opacity-0-start animate-fade-in-up delay-700">
-        <p class="text-sm sm:text-base font-semibold text-green-800">Entrar é grátis e você sai quando quiser.</p>
-      </div>
+  <header class="hero">
+    <img class="bg" src="black/loja.jpg" alt="Bandeja de castanhas servida na loja do Empório Pascoto" fetchpriority="high" width="500" height="500" />
+    <img class="logo" src="black/logo.webp" alt="Empório Pascoto" width="360" height="154" />
+    <div class="main">
+      <span class="tag" id="falta">DOMINGO 22/11, À NOITE</span>
+      <h1>A BLACK DA PASCOTO SAI ANTES. <em>SÓ NO GRUPO VIP.</em></h1>
+      <p class="sub">Domingo à noite o grupo recebe tudo <b>antes de todo mundo</b>: cupom, promoção e oferta relâmpago que <b>só saem lá dentro</b>.</p>
+      <button class="cta" onclick="handleCTA()">QUERO ENTRAR NO GRUPO VIP</button>
+      <p class="vaga" hidden></p>
+      <p class="free"><b>Entrar é grátis.</b> Vaga limitada por grupo.</p>
     </div>
-  </div>
+  </header>
 
-  <!-- Tips Section -->
-  <section class="bg-white py-16 sm:py-20 md:py-24 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto">
-      <!-- Section Header -->
-      <div class="text-center mb-12 sm:mb-16 tips-animate">
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-green-900 mb-4">Dicas de Bem-Estar e Produtos Naturais</h2>
-        <p class="text-base sm:text-lg text-green-700 max-w-2xl mx-auto">Descubra como melhorar sua qualidade de vida com produtos naturais e hábitos saudáveis</p>
-      </div>
+  <div class="faixa"><span>CUPOM</span><span>PROMOÇÃO</span><span>MELHORES PREÇOS</span><span>EXCLUSIVO</span></div>
 
-      <!-- Cards Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-        <!-- Card 1: Chás Naturais -->
-        <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 sm:p-8 rounded-xl border border-green-200 hover:border-green-500 hover:shadow-lg transition-all duration-300 tips-card">
-          <div class="flex items-start gap-4">
-            <div class="flex-shrink-0">
-              <div class="flex items-center justify-center h-12 w-12 rounded-lg bg-green-600 text-white">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
-              </div>
-            </div>
-            <div class="flex-1">
-              <h3 class="text-lg sm:text-xl font-bold text-green-900 mb-2">Chás Naturais</h3>
-              <p class="text-sm sm:text-base text-green-700 leading-relaxed">Consuma chás de ervas naturais diariamente para potencializar sua imunidade e bem-estar geral.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 2: Alimentação Saudável -->
-        <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 sm:p-8 rounded-xl border border-green-200 hover:border-green-500 hover:shadow-lg transition-all duration-300 tips-card">
-          <div class="flex items-start gap-4">
-            <div class="flex-shrink-0">
-              <div class="flex items-center justify-center h-12 w-12 rounded-lg bg-green-600 text-white">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
-              </div>
-            </div>
-            <div class="flex-1">
-              <h3 class="text-lg sm:text-xl font-bold text-green-900 mb-2">Alimentação Saudável</h3>
-              <p class="text-sm sm:text-base text-green-700 leading-relaxed">Inclua produtos naturais na sua alimentação para melhorar saúde, energia e disposição.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 3: Suplementação -->
-        <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 sm:p-8 rounded-xl border border-green-200 hover:border-green-500 hover:shadow-lg transition-all duration-300 tips-card">
-          <div class="flex items-start gap-4">
-            <div class="flex-shrink-0">
-              <div class="flex items-center justify-center h-12 w-12 rounded-lg bg-green-600 text-white">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-              </div>
-            </div>
-            <div class="flex-1">
-              <h3 class="text-lg sm:text-xl font-bold text-green-900 mb-2">Suplementação</h3>
-              <p class="text-sm sm:text-base text-green-700 leading-relaxed">Use suplementos naturais para complementar sua nutrição e potencializar resultados.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 4: Óleos Essenciais -->
-        <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 sm:p-8 rounded-xl border border-green-200 hover:border-green-500 hover:shadow-lg transition-all duration-300 tips-card">
-          <div class="flex items-start gap-4">
-            <div class="flex-shrink-0">
-              <div class="flex items-center justify-center h-12 w-12 rounded-lg bg-green-600 text-white">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
-              </div>
-            </div>
-            <div class="flex-1">
-              <h3 class="text-lg sm:text-xl font-bold text-green-900 mb-2">Óleos Essenciais</h3>
-              <p class="text-sm sm:text-base text-green-700 leading-relaxed">Óleos essenciais naturais ajudam a relaxar, melhorar o sono e aliviar o estresse.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 5: Cuidados com Pele -->
-        <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 sm:p-8 rounded-xl border border-green-200 hover:border-green-500 hover:shadow-lg transition-all duration-300 tips-card">
-          <div class="flex items-start gap-4">
-            <div class="flex-shrink-0">
-              <div class="flex items-center justify-center h-12 w-12 rounded-lg bg-green-600 text-white">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
-              </div>
-            </div>
-            <div class="flex-1">
-              <h3 class="text-lg sm:text-xl font-bold text-green-900 mb-2">Cuidados com Pele</h3>
-              <p class="text-sm sm:text-base text-green-700 leading-relaxed">Produtos naturais são gentis com a pele e oferecem resultados duradouros e seguros.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 6: Rotina Wellness -->
-        <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 sm:p-8 rounded-xl border border-green-200 hover:border-green-500 hover:shadow-lg transition-all duration-300 tips-card">
-          <div class="flex items-start gap-4">
-            <div class="flex-shrink-0">
-              <div class="flex items-center justify-center h-12 w-12 rounded-lg bg-green-600 text-white">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-              </div>
-            </div>
-            <div class="flex-1">
-              <h3 class="text-lg sm:text-xl font-bold text-green-900 mb-2">Rotina Wellness</h3>
-              <p class="text-sm sm:text-base text-green-700 leading-relaxed">Crie uma rotina de bem-estar com produtos naturais para transformar sua qualidade de vida.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bottom CTA -->
-      <div class="mt-12 sm:mt-16 text-center tips-animate">
-        <p class="text-base sm:text-lg text-green-700 mb-6">Quer receber mais dicas e promoções exclusivas?</p>
-        <button onclick="handleCTA()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 sm:py-4 px-8 sm:px-12 rounded-lg text-base sm:text-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95">
-          Entrar no Grupo VIP Agora
-        </button>
-      </div>
-    </div>
+  <section>
+    <h2>Só quem está no grupo pega</h2>
+    <p class="lead">O grupo é no WhatsApp. O que sai lá não sai em nenhum outro lugar.</p>
+    <ol>
+      <li><div class="n">1</div><div><b>A Black antes de todo mundo</b><span>Domingo 22/11 à noite as ofertas saem no grupo. Quem está fora só vê depois.</span></div></li>
+      <li><div class="n">2</div><div><b>Cupom exclusivo</b><span>Cupom enviado só no grupo. Fora dele, não existe.</span></div></li>
+      <li><div class="n">3</div><div><b>Oferta relâmpago</b><span>Preço que dura 24 horas e só aparece lá. Não viu, perdeu.</span></div></li>
+      <li><div class="n">4</div><div><b>Melhores preços com estoque cheio</b><span>Quem vê primeiro escolhe primeiro. O que é bom acaba rápido.</span></div></li>
+    </ol>
   </section>
 
-  <!-- Footer -->
-  <footer class="w-full bg-green-900 text-center py-6 sm:py-8 text-xs sm:text-sm text-green-100">
-    <p class="font-semibold mb-2">Empório Pascoto</p>
-    <p class="mb-2">Todos os Direitos Reservados</p>
-    <p class="text-green-200">📧 sac@emporiopascoto.com.br | 📱 (11) 95900-4117 | 📍 Praça Vinte e Um de Dezembro, Box 18, Centro, Osasco/SP</p>
-  </footer>
+  <div class="esq">
+    <small>ESQUENTA DA LOJA E DO SITE</small>
+    <p>Na loja, quem é do Clube ganha 10% de volta nas compras de qui 19 a sáb 21/11. No site, pedido pago nesses dias vira cupom de 10% dos produtos. Os dois valem de 23 a 28/11, sem mínimo.</p>
+  </div>
+
+  <section class="fim">
+    <h2>Fora do grupo, você só vê depois.</h2>
+    <p class="lead">Entre agora e receba a Black no domingo à noite.</p>
+    <button class="cta" onclick="handleCTA()">QUERO ENTRAR NO GRUPO VIP</button>
+    <p class="vaga" hidden></p>
+    <p class="free"><b>Entrar é grátis.</b> Você sai quando quiser.</p>
+  </section>
+
+  <div class="busca" id="busca" onclick="fecharBusca(event)">
+    <div class="caixa" role="dialog" aria-live="polite">
+      <div class="roda"></div>
+      <p class="procura">Procurando vaga nos grupos...</p>
+      <div class="ok">✓</div>
+      <b id="busca-t">Vaga encontrada</b>
+      <span id="busca-s"></span>
+      <a class="cta" id="busca-a" href="https://chat.whatsapp.com/JdsxXO77Vk4HTgXaQWEBjU" target="_blank" rel="noopener">ENTRAR AGORA</a>
+    </div>
+  </div>
+
+  <div class="fixo"><button class="cta" onclick="handleCTA()">ENTRAR NO GRUPO VIP</button></div>
+
+  <footer>Empório Pascoto · (11) 95900-4117 · sac@emporiopascoto.com.br</footer>
 
   <script>
     // ===== UTMs (medicao de campanha: gvip_video x gvip_imagem) =====
@@ -293,6 +171,38 @@
     const FETCH_TIMEOUT_MS = 8000;  // consulta comeca na abertura da pagina; o bot leva 4 a 5 s sem cache
     const ESPERA_CLIQUE_MS = 2500;  // no clique, espera no maximo isso pela consulta que ja esta em andamento
 
+    // O numero rola do valor anterior ate o valor real novo (na abertura, sobe os ultimos 40). Nunca mostra numero que o robo nao deu.
+    let TOTAL_VISTO = 0;
+    function rolar(de, ate) {
+      const els = document.querySelectorAll('.vaga .num'), t0 = performance.now(), dur = de === ate ? 0 : 1400;
+      (function passo(t) {
+        const k = dur ? Math.min(1, (t - t0) / dur) : 1, v = Math.round(de + (ate - de) * (1 - Math.pow(1 - k, 3)));
+        els.forEach(e => { e.textContent = v.toLocaleString('pt-BR'); });
+        if (k < 1) requestAnimationFrame(passo);
+      })(t0);
+    }
+
+    // Numeros reais do robo: total de pessoas nos grupos e vaga do grupo que esta recebendo gente.
+    // Se o robo nao responder, a linha simplesmente nao aparece.
+    function mostrarVagas(j) {
+      try {
+        ULTIMO = j;
+        const gs = (j.grupos || []).filter(g => typeof g.membros === 'number');
+        if (!gs.length || j.lotado) return;
+        const total = gs.reduce((a, g) => a + g.membros, 0);
+        const n = (j.grupos || []).findIndex(g => g.nome === j.nome) + 1;
+        const vaga = j.vagas <= 50
+          ? 'Restam <b>' + j.vagas + ' vagas</b> no grupo ' + n
+          : 'Vaga liberada no <b>grupo ' + n + '</b>';
+        document.querySelectorAll('.vaga').forEach(el => {
+          el.innerHTML = '<i></i><b><span class="num"></span> pessoas</b> já estão dentro · ' + vaga;
+          el.hidden = false;
+        });
+        rolar(TOTAL_VISTO || total - 40, total);
+        TOTAL_VISTO = total;
+      } catch (e) {}
+    }
+
     // Consulta o bot e devolve o link do grupo com vaga (cai no fallback se falhar/demorar)
     async function buscarLinkGrupo() {
       try {
@@ -302,6 +212,7 @@
         clearTimeout(t);
         if (!r.ok) throw new Error('status ' + r.status);
         const j = await r.json();
+        mostrarVagas(j);
         return j.link || WHATSAPP_FALLBACK;
       } catch (e) {
         return WHATSAPP_FALLBACK;
@@ -309,7 +220,8 @@
     }
 
     // 15/10: pergunta ao bot assim que a pagina abre; quando a pessoa clica a resposta ja chegou
-    const LINK_GRUPO = buscarLinkGrupo();
+    let ULTIMO = null;
+    let LINK_GRUPO = buscarLinkGrupo();
 
     // CTA Button Handler: abre o grupo VIP com vaga decidido pelo bot
     async function handleCTA() {
@@ -323,33 +235,38 @@
         utm_content: UTMS.utm_content,
         utm_term: UTMS.utm_term,
       });
-      // abre a aba já no clique (evita bloqueio de popup) e redireciona após consultar o bot
-      const popup = window.open('about:blank', '_blank');
-      const link = await Promise.race([
-        LINK_GRUPO,
-        new Promise(ok => setTimeout(() => ok(WHATSAPP_FALLBACK), ESPERA_CLIQUE_MS)),
+      // mostra a busca da vaga; o link so aparece quando o robo responde (ou no tempo limite, com o grupo de reserva)
+      const m = document.getElementById('busca');
+      m.className = 'busca on';
+      const [link] = await Promise.all([
+        Promise.race([LINK_GRUPO, new Promise(ok => setTimeout(() => ok(WHATSAPP_FALLBACK), ESPERA_CLIQUE_MS))]),
+        new Promise(ok => setTimeout(ok, 1600)),
       ]);
-      if (popup && !popup.closed) {
-        popup.location.href = link;
-      } else {
-        window.location.href = link; // popup bloqueado -> mesma aba
-      }
+      const j = ULTIMO, n = j ? (j.grupos || []).findIndex(g => g.nome === j.nome) + 1 : 0;
+      const achou = j && !j.lotado && n > 0 && link === j.link;
+      document.getElementById('busca-t').textContent = achou ? 'Vaga encontrada no grupo ' + n : 'Vaga encontrada';
+      document.getElementById('busca-s').textContent = achou && typeof j.vagas === 'number'
+        ? (j.vagas <= 50 ? 'Restam ' + j.vagas + ' vagas. Entre antes de fechar.' : 'Grupo aberto agora. Entre antes de lotar.')
+        : 'Toque abaixo pra entrar.';
+      document.getElementById('busca-a').href = link;
+      m.className = 'busca on achou';
     }
+    function fecharBusca(e) { if (e.target.id === 'busca') e.target.className = 'busca'; }
 
-    // Intersection Observer for tips cards animation
-    const observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animate-fade-in-up');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.tips-card, .tips-animate').forEach(function(el) {
-      el.style.opacity = '0';
-      observer.observe(el);
-    });
+    // contador ao vivo: pergunta de novo ao robo a cada 45 s enquanto a aba esta visivel
+    setInterval(() => { if (!document.hidden) LINK_GRUPO = buscarLinkGrupo(); }, 45000);
+  </script>
+  <script>
+    // dias ate a Black abrir no grupo (dom 22/11) e botao fixo depois da primeira dobra
+    (function(){
+      var d=Math.ceil((new Date(2026,10,22)-new Date(new Date().toDateString()))/864e5),t=document.getElementById('falta');
+      if(d>1)t.textContent='FALTAM '+d+' DIAS · DOMINGO 22/11, À NOITE';
+      else if(d===1)t.textContent='É AMANHÃ · DOMINGO 22/11, À NOITE';
+      else if(d===0)t.textContent='É HOJE À NOITE';
+      else t.textContent='BLACK ABERTA NO GRUPO VIP';
+      var f=document.querySelector('.fixo');
+      addEventListener('scroll',function(){f.classList.toggle('on',scrollY>innerHeight*.7)},{passive:true});
+    })();
   </script>
 </body>
 </html>

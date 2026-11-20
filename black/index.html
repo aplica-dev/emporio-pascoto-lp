@@ -57,6 +57,7 @@
     .achou .caixa>a{display:grid;place-items:center;text-decoration:none}
     .vaga{text-align:center;font-size:15px;color:var(--creme);margin-top:12px}
     .vaga b{color:var(--ouro)}
+    .vaga .num{font-variant-numeric:tabular-nums}
     .vaga i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#35d07f;margin-right:7px;animation:pisca 1.4s infinite}
     @keyframes pisca{50%{opacity:.25}}
     @media (prefers-reduced-motion:reduce){.vaga i{animation:none}}
@@ -170,6 +171,17 @@
     const FETCH_TIMEOUT_MS = 8000;  // consulta comeca na abertura da pagina; o bot leva 4 a 5 s sem cache
     const ESPERA_CLIQUE_MS = 2500;  // no clique, espera no maximo isso pela consulta que ja esta em andamento
 
+    // O numero rola do valor anterior ate o valor real novo (na abertura, sobe os ultimos 40). Nunca mostra numero que o robo nao deu.
+    let TOTAL_VISTO = 0;
+    function rolar(de, ate) {
+      const els = document.querySelectorAll('.vaga .num'), t0 = performance.now(), dur = de === ate ? 0 : 1400;
+      (function passo(t) {
+        const k = dur ? Math.min(1, (t - t0) / dur) : 1, v = Math.round(de + (ate - de) * (1 - Math.pow(1 - k, 3)));
+        els.forEach(e => { e.textContent = v.toLocaleString('pt-BR'); });
+        if (k < 1) requestAnimationFrame(passo);
+      })(t0);
+    }
+
     // Numeros reais do robo: total de pessoas nos grupos e vaga do grupo que esta recebendo gente.
     // Se o robo nao responder, a linha simplesmente nao aparece.
     function mostrarVagas(j) {
@@ -183,9 +195,11 @@
           ? 'Restam <b>' + j.vagas + ' vagas</b> no grupo ' + n
           : 'Vaga liberada no <b>grupo ' + n + '</b>';
         document.querySelectorAll('.vaga').forEach(el => {
-          el.innerHTML = '<i></i><b>' + total.toLocaleString('pt-BR') + ' pessoas</b> já estão dentro · ' + vaga;
+          el.innerHTML = '<i></i><b><span class="num"></span> pessoas</b> já estão dentro · ' + vaga;
           el.hidden = false;
         });
+        rolar(TOTAL_VISTO || total - 40, total);
+        TOTAL_VISTO = total;
       } catch (e) {}
     }
 
