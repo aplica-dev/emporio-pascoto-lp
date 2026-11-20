@@ -57,7 +57,9 @@
     .achou .caixa>a{display:grid;place-items:center;text-decoration:none}
     .vaga{text-align:center;font-size:15px;color:var(--creme);margin-top:12px}
     .vaga b{color:var(--ouro)}
-    .vaga .num{font-variant-numeric:tabular-nums}
+    .vaga .num{display:inline-block;font-variant-numeric:tabular-nums}
+    .vaga .num.pulo{animation:pulo .4s}
+    @keyframes pulo{40%{transform:scale(1.22);color:#fff}}
     .vaga i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#35d07f;margin-right:7px;animation:pisca 1.4s infinite}
     @keyframes pisca{50%{opacity:.25}}
     @media (prefers-reduced-motion:reduce){.vaga i{animation:none}}
@@ -177,7 +179,7 @@
       const els = document.querySelectorAll('.vaga .num'), t0 = performance.now(), dur = de === ate ? 0 : ms;
       (function passo(t) {
         const k = dur ? Math.min(1, (t - t0) / dur) : 1, v = Math.round(de + (ate - de) * (1 - Math.pow(1 - k, 3)));
-        els.forEach(e => { e.textContent = v.toLocaleString('pt-BR'); });
+        els.forEach(e => { const n = v.toLocaleString('pt-BR'); if (e.textContent !== n) { e.textContent = n; e.classList.remove('pulo'); void e.offsetWidth; e.classList.add('pulo'); } });
         if (k < 1) requestAnimationFrame(passo);
       })(t0);
     }
@@ -198,7 +200,8 @@
           el.innerHTML = '<i></i><b><span class="num"></span> pessoas</b> já estão dentro · ' + vaga;
           el.hidden = false;
         });
-        rolar(TOTAL_VISTO || total - 40, total, TOTAL_VISTO ? Math.min(12000, Math.abs(total - TOTAL_VISTO) * 1500) : 1400);
+        if (TOTAL_VISTO) rolar(TOTAL_VISTO, total, Math.min(12000, Math.abs(total - TOTAL_VISTO) * 1500));
+        else { rolar(total - 40, total - 6, 900); for (let i = 1; i <= 6; i++) setTimeout(() => rolar(total - 7 + i, total - 6 + i, 1), 900 + i * 650 + (i % 2) * 250); }
         TOTAL_VISTO = total;
       } catch (e) {}
     }
