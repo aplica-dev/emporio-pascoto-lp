@@ -43,6 +43,11 @@
     /* imagem de origem tem 1024 px: no desktop nunca passa do tamanho natural; bordas esmaecem no preto */
     @media (min-width:1025px){.hero>img.bg{inset:0 auto auto 50%;transform:translateX(-50%);width:1024px;max-width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
     .sub b{color:var(--ouro)}
+    .vaga{text-align:center;font-size:15px;color:var(--creme);margin-top:12px}
+    .vaga b{color:var(--ouro)}
+    .vaga i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#35d07f;margin-right:7px;animation:pisca 1.4s infinite}
+    @keyframes pisca{50%{opacity:.25}}
+    @media (prefers-reduced-motion:reduce){.vaga i{animation:none}}
     .faixa{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;background:var(--ouro);color:var(--preto);font-weight:900;font-size:15px;letter-spacing:.08em;padding:12px 16px}
     .fixo{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(18,17,16,.94);border-top:1px solid #2c2a27;transform:translateY(110%);transition:transform .25s}
     .fixo.on{transform:none}
@@ -78,6 +83,7 @@
       <h1>A BLACK DA PASCOTO SAI ANTES. <em>SÓ NO GRUPO VIP.</em></h1>
       <p class="sub">Domingo à noite o grupo recebe tudo <b>antes de todo mundo</b>: cupom, promoção e oferta relâmpago que <b>só saem lá dentro</b>.</p>
       <button class="cta" onclick="handleCTA()">QUERO ENTRAR NO GRUPO VIP</button>
+      <p class="vaga" hidden></p>
       <p class="free"><b>Entrar é grátis.</b> Vaga limitada por grupo.</p>
     </div>
   </header>
@@ -104,6 +110,7 @@
     <h2>Fora do grupo, você só vê depois.</h2>
     <p class="lead">Entre agora e receba a Black no domingo à noite.</p>
     <button class="cta" onclick="handleCTA()">QUERO ENTRAR NO GRUPO VIP</button>
+    <p class="vaga" hidden></p>
     <p class="free"><b>Entrar é grátis.</b> Você sai quando quiser.</p>
   </section>
 
@@ -140,6 +147,24 @@
     const FETCH_TIMEOUT_MS = 8000;  // consulta comeca na abertura da pagina; o bot leva 4 a 5 s sem cache
     const ESPERA_CLIQUE_MS = 2500;  // no clique, espera no maximo isso pela consulta que ja esta em andamento
 
+    // Numeros reais do robo: total de pessoas nos grupos e vaga do grupo que esta recebendo gente.
+    // Se o robo nao responder, a linha simplesmente nao aparece.
+    function mostrarVagas(j) {
+      try {
+        const gs = (j.grupos || []).filter(g => typeof g.membros === 'number');
+        if (!gs.length || j.lotado) return;
+        const total = gs.reduce((a, g) => a + g.membros, 0);
+        const n = (j.grupos || []).findIndex(g => g.nome === j.nome) + 1;
+        const vaga = j.vagas <= 50
+          ? 'Restam <b>' + j.vagas + ' vagas</b> no grupo ' + n
+          : 'Vaga liberada no <b>grupo ' + n + '</b>';
+        document.querySelectorAll('.vaga').forEach(el => {
+          el.innerHTML = '<i></i><b>' + total.toLocaleString('pt-BR') + ' pessoas</b> já estão dentro · ' + vaga;
+          el.hidden = false;
+        });
+      } catch (e) {}
+    }
+
     // Consulta o bot e devolve o link do grupo com vaga (cai no fallback se falhar/demorar)
     async function buscarLinkGrupo() {
       try {
@@ -149,6 +174,7 @@
         clearTimeout(t);
         if (!r.ok) throw new Error('status ' + r.status);
         const j = await r.json();
+        mostrarVagas(j);
         return j.link || WHATSAPP_FALLBACK;
       } catch (e) {
         return WHATSAPP_FALLBACK;
