@@ -173,8 +173,8 @@
 
     // O numero rola do valor anterior ate o valor real novo (na abertura, sobe os ultimos 40). Nunca mostra numero que o robo nao deu.
     let TOTAL_VISTO = 0;
-    function rolar(de, ate) {
-      const els = document.querySelectorAll('.vaga .num'), t0 = performance.now(), dur = de === ate ? 0 : 1400;
+    function rolar(de, ate, ms) {
+      const els = document.querySelectorAll('.vaga .num'), t0 = performance.now(), dur = de === ate ? 0 : ms;
       (function passo(t) {
         const k = dur ? Math.min(1, (t - t0) / dur) : 1, v = Math.round(de + (ate - de) * (1 - Math.pow(1 - k, 3)));
         els.forEach(e => { e.textContent = v.toLocaleString('pt-BR'); });
@@ -198,7 +198,7 @@
           el.innerHTML = '<i></i><b><span class="num"></span> pessoas</b> já estão dentro · ' + vaga;
           el.hidden = false;
         });
-        rolar(TOTAL_VISTO || total - 40, total);
+        rolar(TOTAL_VISTO || total - 40, total, TOTAL_VISTO ? Math.min(12000, Math.abs(total - TOTAL_VISTO) * 1500) : 1400);
         TOTAL_VISTO = total;
       } catch (e) {}
     }
@@ -254,7 +254,7 @@
     function fecharBusca(e) { if (e.target.id === 'busca') e.target.className = 'busca'; }
 
     // contador ao vivo: pergunta de novo ao robo a cada 45 s enquanto a aba esta visivel
-    setInterval(() => { if (!document.hidden) LINK_GRUPO = buscarLinkGrupo(); }, 45000);
+    setInterval(() => { if (!document.hidden) LINK_GRUPO = buscarLinkGrupo(); }, 15000);
   </script>
   <script>
     // dias ate a Black abrir no grupo (dom 22/11) e botao fixo depois da primeira dobra
