@@ -6,13 +6,13 @@
   <title>Black da Pascoto no Grupo VIP</title>
   <meta name="description" content="A Black da Pascoto abre primeiro no Grupo VIP do WhatsApp, domingo 22/11 à noite. Entrar é grátis." />
   <meta name="theme-color" content="#121110" />
-  <link rel="preload" as="image" href="mesa-640.webp" imagesrcset="mesa-640.webp 640w, mesa-1024.webp 1024w" imagesizes="100vw" />
+  <link rel="preload" as="image" href="loja.jpg" />
   <style>
     :root{--preto:#121110;--tinta:#1E1D1B;--ouro:#F2C14E;--verde:#006341;--creme:#FAF6EE;--cinza:#B9B4A8}
     *{box-sizing:border-box;margin:0}
     body{background:var(--preto);color:var(--creme);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.4;-webkit-font-smoothing:antialiased}
     .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px 24px;overflow:hidden}
-    .hero>img.bg{position:absolute;inset:0;width:100%;height:60%;object-fit:cover;object-position:50% 62%;z-index:0}
+    .hero>img.bg{position:absolute;inset:0;width:100%;height:60%;object-fit:cover;object-position:50% 55%;z-index:0}
     .hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,17,16,.8) 0%,rgba(18,17,16,.05) 18%,rgba(18,17,16,.1) 34%,rgba(18,17,16,.97) 58%,var(--preto) 100%)}
     .hero>*:not(.bg){position:relative;z-index:2}
     .logo{height:44px;width:auto;display:block;align-self:flex-start}
@@ -38,11 +38,23 @@
     .esq p{font-size:16px}
     .fim{padding-top:28px}
     footer{text-align:center;color:var(--cinza);font-size:13px;padding:8px 20px 36px}
-    @media (min-width:768px){.hero{padding:28px 48px 40px}.logo{height:56px}.main{margin:0 auto 0 8vw;max-width:600px}h1{font-size:54px}}
+    @media (min-width:768px){.hero{padding:28px 48px 40px}.logo{height:56px}.main{margin:0 auto;max-width:600px}h1{font-size:54px}}
     @media (min-width:768px){.esq{margin:0 auto}}
     /* imagem de origem tem 1024 px: no desktop nunca passa do tamanho natural; bordas esmaecem no preto */
-    @media (min-width:1025px){.hero>img.bg{inset:0 auto auto 50%;transform:translateX(-50%);width:1024px;max-width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
+    @media (min-width:1025px){.hero>img.bg{inset:0 auto auto 50%;transform:translateX(-50%);width:640px;max-width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
     .sub b{color:var(--ouro)}
+    .busca{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:20px;background:rgba(0,0,0,.78)}
+    .busca.on{display:grid}
+    .caixa{width:100%;max-width:380px;background:var(--tinta);border:1px solid var(--ouro);border-radius:16px;padding:28px 22px;text-align:center}
+    .roda{width:54px;height:54px;margin:0 auto 16px;border-radius:50%;border:5px solid #3a3733;border-top-color:var(--ouro);animation:gira .8s linear infinite}
+    @keyframes gira{to{transform:rotate(360deg)}}
+    .procura{font-size:18px;font-weight:700}
+    .caixa .ok,.caixa>b,.caixa>span,.caixa>a{display:none}
+    .achou .roda,.achou .procura{display:none}
+    .achou .ok{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 14px;border-radius:50%;background:#35d07f;color:var(--preto);font-size:30px;font-weight:900}
+    .achou .caixa>b{display:block;font-size:24px;line-height:1.15;color:var(--ouro);margin-bottom:6px}
+    .achou .caixa>span{display:block;color:var(--creme);font-size:16px;margin-bottom:18px}
+    .achou .caixa>a{display:grid;place-items:center;text-decoration:none}
     .vaga{text-align:center;font-size:15px;color:var(--creme);margin-top:12px}
     .vaga b{color:var(--ouro)}
     .vaga i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#35d07f;margin-right:7px;animation:pisca 1.4s infinite}
@@ -76,7 +88,7 @@
 <body>
 
   <header class="hero">
-    <img class="bg" src="mesa-1024.webp" srcset="mesa-640.webp 640w, mesa-1024.webp 1024w" sizes="100vw" alt="" fetchpriority="high" width="1024" height="1024" />
+    <img class="bg" src="loja.jpg" alt="Bandeja de castanhas servida na loja do Empório Pascoto" fetchpriority="high" width="500" height="500" />
     <img class="logo" src="logo.webp" alt="Empório Pascoto" width="360" height="154" />
     <div class="main">
       <span class="tag" id="falta">DOMINGO 22/11, À NOITE</span>
@@ -113,6 +125,17 @@
     <p class="vaga" hidden></p>
     <p class="free"><b>Entrar é grátis.</b> Você sai quando quiser.</p>
   </section>
+
+  <div class="busca" id="busca" onclick="fecharBusca(event)">
+    <div class="caixa" role="dialog" aria-live="polite">
+      <div class="roda"></div>
+      <p class="procura">Procurando vaga nos grupos...</p>
+      <div class="ok">✓</div>
+      <b id="busca-t">Vaga encontrada</b>
+      <span id="busca-s"></span>
+      <a class="cta" id="busca-a" href="https://chat.whatsapp.com/JdsxXO77Vk4HTgXaQWEBjU" target="_blank" rel="noopener">ENTRAR AGORA</a>
+    </div>
+  </div>
 
   <div class="fixo"><button class="cta" onclick="handleCTA()">ENTRAR NO GRUPO VIP</button></div>
 
@@ -151,6 +174,7 @@
     // Se o robo nao responder, a linha simplesmente nao aparece.
     function mostrarVagas(j) {
       try {
+        ULTIMO = j;
         const gs = (j.grupos || []).filter(g => typeof g.membros === 'number');
         if (!gs.length || j.lotado) return;
         const total = gs.reduce((a, g) => a + g.membros, 0);
@@ -182,7 +206,8 @@
     }
 
     // 15/10: pergunta ao bot assim que a pagina abre; quando a pessoa clica a resposta ja chegou
-    const LINK_GRUPO = buscarLinkGrupo();
+    let ULTIMO = null;
+    let LINK_GRUPO = buscarLinkGrupo();
 
     // CTA Button Handler: abre o grupo VIP com vaga decidido pelo bot
     async function handleCTA() {
@@ -196,18 +221,26 @@
         utm_content: UTMS.utm_content,
         utm_term: UTMS.utm_term,
       });
-      // abre a aba já no clique (evita bloqueio de popup) e redireciona após consultar o bot
-      const popup = window.open('about:blank', '_blank');
-      const link = await Promise.race([
-        LINK_GRUPO,
-        new Promise(ok => setTimeout(() => ok(WHATSAPP_FALLBACK), ESPERA_CLIQUE_MS)),
+      // mostra a busca da vaga; o link so aparece quando o robo responde (ou no tempo limite, com o grupo de reserva)
+      const m = document.getElementById('busca');
+      m.className = 'busca on';
+      const [link] = await Promise.all([
+        Promise.race([LINK_GRUPO, new Promise(ok => setTimeout(() => ok(WHATSAPP_FALLBACK), ESPERA_CLIQUE_MS))]),
+        new Promise(ok => setTimeout(ok, 1600)),
       ]);
-      if (popup && !popup.closed) {
-        popup.location.href = link;
-      } else {
-        window.location.href = link; // popup bloqueado -> mesma aba
-      }
+      const j = ULTIMO, n = j ? (j.grupos || []).findIndex(g => g.nome === j.nome) + 1 : 0;
+      const achou = j && !j.lotado && n > 0 && link === j.link;
+      document.getElementById('busca-t').textContent = achou ? 'Vaga encontrada no grupo ' + n : 'Vaga encontrada';
+      document.getElementById('busca-s').textContent = achou && typeof j.vagas === 'number'
+        ? (j.vagas <= 50 ? 'Restam ' + j.vagas + ' vagas. Entre antes de fechar.' : 'Grupo aberto agora. Entre antes de lotar.')
+        : 'Toque abaixo pra entrar.';
+      document.getElementById('busca-a').href = link;
+      m.className = 'busca on achou';
     }
+    function fecharBusca(e) { if (e.target.id === 'busca') e.target.className = 'busca'; }
+
+    // contador ao vivo: pergunta de novo ao robo a cada 45 s enquanto a aba esta visivel
+    setInterval(() => { if (!document.hidden) LINK_GRUPO = buscarLinkGrupo(); }, 45000);
   </script>
   <script>
     // dias ate a Black abrir no grupo (dom 22/11) e botao fixo depois da primeira dobra
