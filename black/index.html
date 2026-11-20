@@ -42,6 +42,13 @@
     @media (min-width:768px){.esq{margin:0 auto}}
     /* imagem de origem tem 1024 px: no desktop nunca passa do tamanho natural; bordas esmaecem no preto */
     @media (min-width:1025px){.hero>img.bg{inset:0 auto auto 50%;transform:translateX(-50%);width:1024px;max-width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
+    .sub b{color:var(--ouro)}
+    .faixa{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;background:var(--ouro);color:var(--preto);font-weight:900;font-size:15px;letter-spacing:.08em;padding:12px 16px}
+    .fixo{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(18,17,16,.94);border-top:1px solid #2c2a27;transform:translateY(110%);transition:transform .25s}
+    .fixo.on{transform:none}
+    .fixo .cta{min-height:52px;font-size:17px}
+    footer{padding-bottom:96px!important}
+    @media (min-width:768px){.fixo{display:none}footer{padding-bottom:36px!important}}
   </style>
   <!-- Meta Pixel Code -->
   <script>
@@ -67,21 +74,24 @@
     <img class="bg" src="mesa-1024.webp" srcset="mesa-640.webp 640w, mesa-1024.webp 1024w" sizes="100vw" alt="" fetchpriority="high" width="1024" height="1024" />
     <img class="logo" src="logo.webp" alt="Empório Pascoto" width="360" height="154" />
     <div class="main">
-      <span class="tag">DOMINGO 22/11, À NOITE</span>
-      <h1>A Black da Pascoto abre primeiro <em>no Grupo VIP</em></h1>
-      <p class="sub">1 oferta relâmpago de 24 h só no grupo. Tudo escolhido a&nbsp;dedo.</p>
-      <button class="cta" onclick="handleCTA()">ENTRAR NO GRUPO VIP</button>
-      <p class="free"><b>Entrar é grátis.</b> Você sai quando quiser.</p>
+      <span class="tag" id="falta">DOMINGO 22/11, À NOITE</span>
+      <h1>A BLACK DA PASCOTO SAI ANTES. <em>SÓ NO GRUPO VIP.</em></h1>
+      <p class="sub">Domingo à noite o grupo recebe tudo <b>antes de todo mundo</b>: cupom, promoção e oferta relâmpago que <b>só saem lá dentro</b>.</p>
+      <button class="cta" onclick="handleCTA()">QUERO ENTRAR NO GRUPO VIP</button>
+      <p class="free"><b>Entrar é grátis.</b> Vaga limitada por grupo.</p>
     </div>
   </header>
 
+  <div class="faixa"><span>CUPOM</span><span>PROMOÇÃO</span><span>MELHORES PREÇOS</span><span>EXCLUSIVO</span></div>
+
   <section>
-    <h2>O que quem está fora perde</h2>
-    <p class="lead">O grupo é no WhatsApp. A Black chega lá antes de chegar em qualquer outro lugar.</p>
+    <h2>Só quem está no grupo pega</h2>
+    <p class="lead">O grupo é no WhatsApp. O que sai lá não sai em nenhum outro lugar.</p>
     <ol>
-      <li><div class="n">1</div><div><b>Ver as ofertas antes</b><span>O grupo vê a Black na noite de domingo, antes de abrir pra todo mundo.</span></div></li>
-      <li><div class="n">2</div><div><b>A relâmpago de 24 h</b><span>1 oferta que só existe no grupo e dura um dia.</span></div></li>
-      <li><div class="n">3</div><div><b>Pegar antes de acabar</b><span>Quem chega primeiro escolhe com estoque cheio.</span></div></li>
+      <li><div class="n">1</div><div><b>A Black antes de todo mundo</b><span>Domingo 22/11 à noite as ofertas saem no grupo. Quem está fora só vê depois.</span></div></li>
+      <li><div class="n">2</div><div><b>Cupom exclusivo</b><span>Cupom enviado só no grupo. Fora dele, não existe.</span></div></li>
+      <li><div class="n">3</div><div><b>Oferta relâmpago</b><span>Preço que dura 24 horas e só aparece lá. Não viu, perdeu.</span></div></li>
+      <li><div class="n">4</div><div><b>Melhores preços com estoque cheio</b><span>Quem vê primeiro escolhe primeiro. O que é bom acaba rápido.</span></div></li>
     </ol>
   </section>
 
@@ -91,9 +101,13 @@
   </div>
 
   <section class="fim">
-    <button class="cta" onclick="handleCTA()">ENTRAR NO GRUPO VIP</button>
+    <h2>Fora do grupo, você só vê depois.</h2>
+    <p class="lead">Entre agora e receba a Black no domingo à noite.</p>
+    <button class="cta" onclick="handleCTA()">QUERO ENTRAR NO GRUPO VIP</button>
     <p class="free"><b>Entrar é grátis.</b> Você sai quando quiser.</p>
   </section>
+
+  <div class="fixo"><button class="cta" onclick="handleCTA()">ENTRAR NO GRUPO VIP</button></div>
 
   <footer>Empório Pascoto · (11) 95900-4117 · sac@emporiopascoto.com.br</footer>
 
@@ -168,6 +182,18 @@
         window.location.href = link; // popup bloqueado -> mesma aba
       }
     }
+  </script>
+  <script>
+    // dias ate a Black abrir no grupo (dom 22/11) e botao fixo depois da primeira dobra
+    (function(){
+      var d=Math.ceil((new Date(2026,10,22)-new Date(new Date().toDateString()))/864e5),t=document.getElementById('falta');
+      if(d>1)t.textContent='FALTAM '+d+' DIAS · DOMINGO 22/11, À NOITE';
+      else if(d===1)t.textContent='É AMANHÃ · DOMINGO 22/11, À NOITE';
+      else if(d===0)t.textContent='É HOJE À NOITE';
+      else t.textContent='BLACK ABERTA NO GRUPO VIP';
+      var f=document.querySelector('.fixo');
+      addEventListener('scroll',function(){f.classList.toggle('on',scrollY>innerHeight*.7)},{passive:true});
+    })();
   </script>
 </body>
 </html>
