@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Black da Pascoto no Grupo VIP</title>
-  <meta name="description" content="A Black da Pascoto abre primeiro no Grupo VIP do WhatsApp, domingo 22/11 à noite. Entrar é grátis." />
+  <title>Grupo VIP do Empório Pascoto</title>
+  <meta name="description" content="As ofertas do Empório Pascoto saem antes no Grupo VIP do WhatsApp: cupom, promoção e oferta relâmpago. Entrar é grátis." />
   <meta name="theme-color" content="#121110" />
   <link rel="preload" as="image" href="black/loja.jpg" />
   <style>
@@ -94,9 +94,9 @@
     <img class="bg" src="black/loja.jpg" alt="Bandeja de castanhas servida na loja do Empório Pascoto" fetchpriority="high" width="500" height="500" />
     <img class="logo" src="black/logo.webp" alt="Empório Pascoto" width="360" height="154" />
     <div class="main">
-      <span class="tag" id="falta">DOMINGO 22/11, À NOITE</span>
-      <h1>A BLACK DA PASCOTO SAI ANTES. <em>SÓ NO GRUPO VIP.</em></h1>
-      <p class="sub">Domingo à noite o grupo recebe tudo <b>antes de todo mundo</b>: cupom, promoção e oferta relâmpago que <b>só saem lá dentro</b>.</p>
+      <span class="tag">GRUPO VIP NO WHATSAPP</span>
+      <h1>AS OFERTAS DA PASCOTO SAEM ANTES. <em>SÓ NO GRUPO VIP.</em></h1>
+      <p class="sub">O grupo recebe tudo <b>antes de todo mundo</b>: cupom, promoção e oferta relâmpago que <b>só saem lá dentro</b>.</p>
       <button class="cta" onclick="handleCTA()">QUERO ENTRAR NO GRUPO VIP</button>
       <p class="vaga" hidden></p>
       <p class="free"><b>Entrar é grátis.</b> Vaga limitada por grupo.</p>
@@ -109,21 +109,17 @@
     <h2>Só quem está no grupo pega</h2>
     <p class="lead">O grupo é no WhatsApp. O que sai lá não sai em nenhum outro lugar.</p>
     <ol>
-      <li><div class="n">1</div><div><b>A Black antes de todo mundo</b><span>Domingo 22/11 à noite as ofertas saem no grupo. Quem está fora só vê depois.</span></div></li>
+      <li><div class="n">1</div><div><b>Ofertas antes de todo mundo</b><span>As ofertas saem primeiro no grupo. Quem está fora só vê depois.</span></div></li>
       <li><div class="n">2</div><div><b>Cupom exclusivo</b><span>Cupom enviado só no grupo. Fora dele, não existe.</span></div></li>
       <li><div class="n">3</div><div><b>Oferta relâmpago</b><span>Preço que dura 24 horas e só aparece lá. Não viu, perdeu.</span></div></li>
       <li><div class="n">4</div><div><b>Melhores preços com estoque cheio</b><span>Quem vê primeiro escolhe primeiro. O que é bom acaba rápido.</span></div></li>
     </ol>
   </section>
 
-  <div class="esq">
-    <small>ESQUENTA DA LOJA E DO SITE</small>
-    <p>Na loja, quem é do Clube ganha 10% de volta nas compras de qui 19 a sáb 21/11. No site, pedido pago nesses dias vira cupom de 10% dos produtos. Os dois valem de 23 a 28/11, sem mínimo.</p>
-  </div>
 
   <section class="fim">
     <h2>Fora do grupo, você só vê depois.</h2>
-    <p class="lead">Entre agora e receba a Black no domingo à noite.</p>
+    <p class="lead">Entre agora e receba as ofertas antes de todo mundo.</p>
     <button class="cta" onclick="handleCTA()">QUERO ENTRAR NO GRUPO VIP</button>
     <p class="vaga" hidden></p>
     <p class="free"><b>Entrar é grátis.</b> Você sai quando quiser.</p>
@@ -260,13 +256,8 @@
     setInterval(() => { if (!document.hidden) LINK_GRUPO = buscarLinkGrupo(); }, 15000);
   </script>
   <script>
-    // dias ate a Black abrir no grupo (dom 22/11) e botao fixo depois da primeira dobra
+    // botao fixo depois da primeira dobra
     (function(){
-      var d=Math.ceil((new Date(2026,10,22)-new Date(new Date().toDateString()))/864e5),t=document.getElementById('falta');
-      if(d>1)t.textContent='FALTAM '+d+' DIAS · DOMINGO 22/11, À NOITE';
-      else if(d===1)t.textContent='É AMANHÃ · DOMINGO 22/11, À NOITE';
-      else if(d===0)t.textContent='É HOJE À NOITE';
-      else t.textContent='BLACK ABERTA NO GRUPO VIP';
       var f=document.querySelector('.fixo');
       addEventListener('scroll',function(){f.classList.toggle('on',scrollY>innerHeight*.7)},{passive:true});
     })();
